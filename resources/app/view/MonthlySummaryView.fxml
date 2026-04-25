@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controller.MonthlySummaryController"
+            prefWidth="750" prefHeight="520">
+
+    <children>
+
+        <!-- Back Button -->
+        <Button text="← Back"
+                layoutX="20" layoutY="20"
+                prefWidth="90" prefHeight="32"
+                onAction="#handleBack"
+                style="-fx-background-color: #3498db;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 5;" />
+
+        <!-- Main Content -->
+        <VBox alignment="TOP_CENTER"
+              layoutX="50" layoutY="70"
+              spacing="15" prefWidth="650">
+
+            <Label text="Monthly Summary"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <!-- Month Selector Row -->
+            <HBox alignment="CENTER" spacing="10">
+
+                <ComboBox fx:id="monthBox" prefWidth="150" promptText="Select Month"/>
+
+                <ComboBox fx:id="yearBox" prefWidth="120" promptText="Select Year"/>
+
+                <!-- Type Filter -->
+                <ComboBox fx:id="typeBox" prefWidth="150" promptText="Type"/>
+
+                <Button text="Load"
+                        onAction="#loadSelectedMonth"
+                        style="-fx-background-color: #2ecc71;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 5;"
+                        prefWidth="90"/>
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="summaryTable" prefHeight="360" prefWidth="650">
+                <columns>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="120"/>
+                    <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+                    <TableColumn fx:id="descColumn" text="Description" prefWidth="240"/>
+                    <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+
+    </children>
+</AnchorPane>

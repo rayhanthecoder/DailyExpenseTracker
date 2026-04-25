@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controller.SettingsController"
+            prefWidth="700" prefHeight="500">
+
+    <children>
+
+        <!-- Back Button (Same size + style) -->
+        <Button text="← Back"
+                layoutX="20"
+                layoutY="20"
+                prefWidth="90"
+                prefHeight="32"
+                onAction="#handleBack"
+                style="-fx-background-color: #3498db;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 5;" />
+
+        <!-- Settings Form -->
+        <VBox alignment="CENTER" spacing="12"
+              layoutX="200" layoutY="70">
+
+            <Label text="Settings"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="incomeField"
+                       promptText="Monthly Income"
+                       prefWidth="320"/>
+
+            <CheckBox fx:id="savingCheckBox"
+                      text="Enable Savings Warning"
+                      style="-fx-font-size: 14px;"/>
+
+            <Button text="Save Settings"
+                    onAction="#saveSettings"
+                    prefWidth="320" prefHeight="35"
+                    style="-fx-background-color: #3498db;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 5;" />
+        </VBox>
+
+    </children>
+</AnchorPane>

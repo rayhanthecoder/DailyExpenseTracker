@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controller.AddReceivedController"
+            prefWidth="700" prefHeight="500">
+
+    <children>
+
+        <!-- Back Button (Same style & position as AddExpense) -->
+        <Button text="← Back"
+                layoutX="20"
+                layoutY="20"
+                prefWidth="90"
+                prefHeight="32"
+                onAction="#handleBack"
+                style="-fx-background-color: #3498db;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 5;" />
+
+        <!-- Main Form (Matched AddExpense layout) -->
+        <VBox alignment="CENTER" spacing="12"
+              layoutX="150" layoutY="70">
+
+            <Label text="Add Received Money"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <!-- Amount -->
+            <TextField fx:id="amountField"
+                       promptText="Amount"
+                       prefWidth="320"/>
+
+            <!-- Category -->
+            <ComboBox fx:id="categoryCombo"
+                      promptText="Select Category"
+                      prefWidth="320"/>
+
+            <!-- Source (Required) -->
+            <TextField fx:id="sourceField"
+                       promptText="Source (Required)"
+                       prefWidth="320"/>
+
+            <!-- Date -->
+            <DatePicker fx:id="datePicker"
+                        promptText="Select Date"
+                        prefWidth="320"/>
+
+            <!-- Save Button -->
+            <Button text="Save Received Money"
+                    onAction="#handleSave"
+                    prefWidth="320" prefHeight="35"
+                    style="-fx-background-color: #2ecc71;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 5;"/>
+        </VBox>
+
+    </children>
+
+</AnchorPane>

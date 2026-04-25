@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ComboBox?>
+
+<BorderPane style="-fx-background-color: #f4f7f6;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controller.DashboardController">
+
+    <!-- LEFT MENU -->
+    <left>
+        <VBox prefWidth="170.0" style="-fx-background-color: #2c3e50;" BorderPane.alignment="CENTER">
+            <children>
+
+                <Label alignment="CENTER" prefHeight="60.0" prefWidth="170.0"
+                       text="Menu" textFill="WHITE">
+                    <font>
+                        <Font name="Arial Bold" size="24.0"/>
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="20.0"/>
+                    </VBox.margin>
+                </Label>
+
+                <Button text="Dashboard"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#goDashboard"/>
+
+                <Button text="Add Expense"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleAddExpense"/>
+
+                <Button text="Add Received"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleAddReceived"/>
+
+                <Button text="Monthly Summary"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleMonthlySummary"/>
+
+                <Button text="Yearly Report"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleYearlySummary"/>
+
+                <Button text="Settings"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleSettings"/>
+
+                <VBox VBox.vgrow="ALWAYS"/>
+
+                <Button text="Logout"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"
+                        prefWidth="200.0" prefHeight="40.0"
+                        onAction="#handleLogout">
+                    <VBox.margin>
+                        <Insets top="10.0" bottom="10.0"/>
+                    </VBox.margin>
+                </Button>
+
+            </children>
+            <padding>
+                <Insets left="10.0" right="10.0"/>
+            </padding>
+        </VBox>
+    </left>
+
+    <!-- CENTER DASHBOARD -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20" BorderPane.alignment="CENTER">
+            <children>
+
+<!--                 MONTH SELECTOR 
+                <HBox alignment="CENTER" spacing="15">
+                    <Label text="Select Month:" style="-fx-font-size: 16px;"/>
+                    <ComboBox fx:id="monthComboBox" prefWidth="180" onAction="#onMonthChange"/>
+                </HBox>-->
+                
+                <!-- MONTH & YEAR SELECTOR -->
+                <HBox alignment="CENTER" spacing="15">
+
+                    <Label text="Month:" style="-fx-font-size: 16px;"/>
+                    <ComboBox fx:id="monthComboBox"
+                              prefWidth="150"
+                              onAction="#onMonthChange"/>
+
+                    <Label text="Year:" style="-fx-font-size: 16px;"/>
+                    <ComboBox fx:id="yearComboBox"
+                              prefWidth="100"
+                              onAction="#onYearChange"/>
+
+                </HBox>
+
+
+                <!-- WELCOME LABEL -->
+                <Label fx:id="welcomeLabel" style="-fx-background-color: #ecf0f1;"
+                       text="Welcome!" textFill="#2c3e50" prefHeight="40.0">
+                    <font><Font name="Arial Bold" size="20.0"/></font>
+                </Label>
+
+                <!-- STATS BOXES -->
+                <HBox alignment="CENTER" spacing="15.0">
+
+                    <VBox alignment="CENTER" prefWidth="150"
+                          style="-fx-background-color: #3498db; -fx-background-radius: 10; -fx-padding: 10;">
+                        <children>
+                            <Label text="Received" textFill="WHITE"/>
+                            <Label fx:id="incomeLabel" text="0.00" textFill="WHITE">
+                                <font><Font name="Arial Bold" size="24"/></font>
+                            </Label>
+                        </children>
+                    </VBox>
+
+                    <VBox alignment="CENTER" prefWidth="150"
+                          style="-fx-background-color: #e74c3c; -fx-background-radius: 10; -fx-padding: 10;">
+                        <children>
+                            <Label text="Expenses" textFill="WHITE"/>
+                            <Label fx:id="totalExpenseLabel" text="0.00" textFill="WHITE">
+                                <font><Font name="Arial Bold" size="24"/></font>
+                            </Label>
+                        </children>
+                    </VBox>
+
+                    <VBox alignment="CENTER" prefWidth="150"
+                          style="-fx-background-color: #27ae60; -fx-background-radius: 10; -fx-padding: 10;">
+                        <children>
+                            <Label text="Net Savings" textFill="WHITE"/>
+                            <Label fx:id="savingLabel" text="0.00" textFill="WHITE">
+                                <font><Font name="Arial Bold" size="24"/></font>
+                            </Label>
+                        </children>
+                    </VBox>
+
+                    <VBox alignment="CENTER" prefWidth="150"
+                          style="-fx-background-color: #f39c12; -fx-background-radius: 10; -fx-padding: 10;">
+                        <children>
+                            <Label text="Top Category" textFill="WHITE"/>
+                            <Label fx:id="highestCategoryLabel" text="N/A" textFill="WHITE">
+                                <font><Font name="Arial Bold" size="24"/></font>
+                            </Label>
+                        </children>
+                    </VBox>
+
+                    <VBox alignment="CENTER" prefWidth="150"
+                          style="-fx-background-color: #8e44ad; -fx-background-radius: 10; -fx-padding: 10;">
+                        <children>
+                            <Label text="Records Count" textFill="WHITE"/>
+                            <Label fx:id="recordsCountLabel" text="0" textFill="WHITE">
+                                <font><Font name="Arial Bold" size="24"/></font>
+                            </Label>
+                        </children>
+                    </VBox>
+
+                </HBox>
+
+                <!-- PIE CHART -->
+                <StackPane VBox.vgrow="ALWAYS">
+                    <children>
+                        <PieChart fx:id="categoryPieChart"/>
+                    </children>
+                </StackPane>
+
+            </children>
+
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+        </VBox>
+    </center>
+
+</BorderPane>
